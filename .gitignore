@@ -1,0 +1,29 @@
+
+# Python cache files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.log
+
+# Image denoising research dataset
+backend/tests/CBSD68/
+
+# Generated experiment outputs
+backend/tests/cbsd68_test_output/
+backend/tests/cbsd68_full_output/
