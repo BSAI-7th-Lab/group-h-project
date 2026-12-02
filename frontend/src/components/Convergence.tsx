@@ -1,0 +1,7 @@
+export default function Convergence({data,total}:{data:number[];total:number}){
+ const W=640,H=178,L=38,R=12,T=15,B=30;
+ const y=(v:number)=>H-B-(v-28)/12*(H-T-B);
+ const points=data.map((v,i)=>`${L+i/Math.max(total-1,1)*(W-L-R)},${y(v)}`).join(' ');
+ const lastX=L+(data.length-1)/Math.max(total-1,1)*(W-L-R);
+ return <svg role="img" aria-label={data.length?'Illustrative optimization convergence chart':'Empty convergence chart. Run the demo to populate it.'} viewBox={`0 0 ${W} ${H}`} className="chart"><defs><linearGradient id="chart-fill" x1="0" x2="0" y1="0" y2="1"><stop stopColor="#1b9b75" stopOpacity=".19"/><stop offset="1" stopColor="#1b9b75" stopOpacity="0"/></linearGradient></defs>{[28,32,36,40].map(v=><g key={v}><line x1={L} x2={W-R} y1={y(v)} y2={y(v)} stroke="#e8edee" strokeDasharray="4 5"/><text x={L-10} y={y(v)+4} textAnchor="end">{v}</text></g>)}{[0,Math.round(total/2),total].map(v=><text key={v} x={L+v/total*(W-L-R)} y={H-8} textAnchor={v===0?'start':v===total?'end':'middle'}>{v}</text>)}{data.length>0&&<><polygon points={`${L},${H-B} ${points} ${lastX},${H-B}`} fill="url(#chart-fill)"/><polyline points={points} fill="none" stroke="#198762" strokeWidth="2.5" strokeLinejoin="round"/><circle cx={lastX} cy={y(data[data.length-1])} r="4" fill="#198762" stroke="white" strokeWidth="2"/></>}{!data.length&&<text x={W/2} y={H/2} textAnchor="middle" className="chart-empty">Your optimization journey starts here</text>}</svg>
+}
